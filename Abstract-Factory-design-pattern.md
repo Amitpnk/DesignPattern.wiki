@@ -1,5 +1,3 @@
-# Abstract Factory design pattern
-
 Abstract Factory Pattern provides a way to encapsulate a group of individual factories that have a common theme.
 
 In the scenario, where if there is two or more factory class with common theme (like private or public sector.
