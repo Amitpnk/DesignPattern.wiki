@@ -3,6 +3,7 @@ Abstract Factory Pattern provides a way to encapsulate a group of individual fac
 In the scenario, where if there is two or more factory class with common theme (like private or public sector.
 
 ### UML Diagram script from
+
 ```uml
 [<frame>Abstract factory design pattern|
   [client] o- [<abstract>InvestmentFactory|  GetProduct(string productType)]
@@ -20,6 +21,23 @@ In the scenario, where if there is two or more factory class with common theme (
 ```
 
 ## Solutions
+
+client
+
+```cs
+    #region Abstract Factory design pattern
+
+    ConsoleColorMethod("Abstract Factory design pattern");
+
+    var investmentPrivateFactory = InvestmentFactory.CreateFactory("Private");
+    string productType = investmentPrivateFactory.GetProduct("ICICI").FD(1000);
+
+    Console.WriteLine(productType);
+
+    Console.WriteLine(InvestmentFactory.CreateFactory("Public").GetProduct("SBI").MF(50000));
+    #endregion
+
+```
 
 ```cs
 namespace AbstractFactoryDesignPattern
@@ -136,21 +154,5 @@ namespace AbstractFactoryDesignPattern
         }
     }
 }
-
-```
-
-## client
-```cs
-    #region Abstract Factory design pattern
-
-    ConsoleColorMethod("Abstract Factory design pattern");
-
-    var investmentPrivateFactory = InvestmentFactory.CreateFactory("Private");
-    string productType = investmentPrivateFactory.GetProduct("ICICI").FD(1000);
-
-    Console.WriteLine(productType);
-
-    Console.WriteLine(InvestmentFactory.CreateFactory("Public").GetProduct("SBI").MF(50000));
-    #endregion
 
 ```
