@@ -2,6 +2,23 @@ Abstract Factory Pattern provides a way to encapsulate a group of individual fac
 
 In the scenario, where if there is two or more factory class with common theme (like private or public sector.
 
+### UML Diagram script from
+```uml
+[<frame>Abstract factory design pattern|
+  [client] o- [<abstract>InvestmentFactory|  GetProduct(string productType)]
+  [InvestmentFactory] <:-- [PrivateSectorFactory|  GetProduct(string productType) ]
+  [InvestmentFactory] <:-- [PublicSectorFactory |  GetProduct(string productType) ]
+  [<interface>IInvestment] <- [SBI]
+  [<interface>IInvestment] <- [ICICI]
+  [<interface>IInvestment] <- [GovtFund]
+  [<interface>IInvestment] <- [RelianceFund]
+  [PublicSectorFactory]-->[SBI]
+  [PublicSectorFactory]-->[GovtFund]
+  [PublicSectorFactory]-->[ICICI]
+  [PublicSectorFactory]-->[RelianceFund]
+]
+```
+
 ## Solutions
 
 ```cs
